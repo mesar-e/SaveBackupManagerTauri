@@ -11,8 +11,11 @@ Thumbs.db
 .env.*
 !.env.example
 
-# AI agent instructions & local plans
+# AI agent instructions, planning docs & local plans
 GEMINI.md
+DESIGN.md
+PRODUCT.md
+ROADMAP.md
 .gemini/
 
 # Compiled release binaries / installers
