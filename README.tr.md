@@ -67,33 +67,6 @@ En güncel Windows sürümünü [**Releases**](https://github.com/mesar-e/Waysto
 
 ---
 
-## Kaynak Koddan Derleme
-
-### Gereksinimler
-- [Node.js](https://nodejs.org/) 20+
-- [Rust](https://rustup.rs/) (stable toolchain)
-- Platforma özgü Tauri v2 derleme araçları (Windows: Visual Studio C++ Build Tools; Linux: `webkit2gtk` + `libayatana-appindicator`; macOS: Xcode Command Line Tools)
-
-### Komutlar
-```bash
-# Arayüz bağımlılıklarını yükle
-npm install
-
-# Masaüstü uygulamasını geliştirme modunda başlat
-npm run tauri dev
-
-# Tarayıcı önizleme modunu başlat (örnek verilerle)
-npm run dev
-
-# Rust ve arayüz testlerini çalıştır
-cd src-tauri && cargo test && cd ..
-npm run test -- --run
-
-# Yayın sürümünü ve kurulum dosyalarını derle
-npm run tauri build
-```
-
----
 
 ## Yedek ve Yapılandırma Konumları
 
