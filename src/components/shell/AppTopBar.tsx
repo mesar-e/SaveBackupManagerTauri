@@ -62,7 +62,7 @@ export function AppTopBar({
           <span className="app-brand__mark" aria-hidden="true">
             <ShieldCheck size={13} strokeWidth={2.3} />
           </span>
-          <span className="app-brand__title">SaveBackupManager</span>
+          <span className="app-brand__title">Waystone</span>
           <span className="app-brand__count tnum">{totalGames}</span>
         </div>
 
