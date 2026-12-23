@@ -61,17 +61,17 @@ M0 (Scaffold & Contracts) [Sequential — Foundation]
   - [x] 5-tier async `CoverArtService` (custom → disk cache → Steam local cache → Steam API/CDN with session-miss short-circuit → fallback)
   - [x] Rust unit tests for path resolution, wildcards, merge/pruning, and cover fallback
 
-### [ ] M3 — Prism UI Desktop Shell, Dual Layouts & Live Theme Engine
+### [x] M3 — Prism UI Desktop Shell, Dual Layouts & Live Theme Engine
 - **Branch:** `milestone/m3-ui-shell`
 - **Execution Mode:** Parallelizable with M1 & M2 (after M0) — develops & verifies against mocked IPC
 - **Spec:** [docs/milestones/M3-ui-shell.md](docs/milestones/M3-ui-shell.md)
 - **Deliverables:**
-  - [ ] Frameless `.win.canvas` + OS-aware window chrome (`data-os="windows" | "mac" | "linux"`, Windows `.caption` buttons, `.drag-region`)
-  - [ ] Live Theme Engine (`src/lib/theme.ts`: Obsidian/Porcelain, Comfortable/Compact, `EmberDark` default `#FF6B35`, 6 Prism accents, WCAG-AA custom hex picker)
-  - [ ] `MasterDetail` layout (`248px` collapsible `.sidebar.glass` via View Transitions + `.sheet.solid`)
-  - [ ] `CardGrid` layout (sidebar hidden, full-width `.sheet.solid` with `52px` `.toolbar`, responsive game cards, drill-in `← All Games`)
-  - [ ] `GameDetailView` (hero banner + scrim, save path pill, profile switcher pills, inline note + **Back Up Now** + compositor `.progress`, `44px`/`30px` snapshot rows with hover action cluster)
-  - [ ] Vitest unit tests + visual verification in browser preview mode
+  - [x] Frameless `.win.canvas` + OS-aware window chrome (`data-os="windows" | "mac" | "linux"`, Windows `.caption` buttons, `.drag-region`)
+  - [x] Live Theme Engine (`src/lib/theme.ts`: Obsidian/Porcelain, Comfortable/Compact, `EmberDark` default `#FF6B35`, 6 Prism accents, WCAG-AA custom hex picker)
+  - [x] `MasterDetail` layout (`248px` collapsible `.sidebar.glass` via View Transitions + `.sheet.solid`)
+  - [x] `CardGrid` layout (sidebar hidden, full-width `.sheet.solid` with `52px` `.toolbar`, responsive game cards, drill-in `← All Games`)
+  - [x] `GameDetailView` (hero banner + scrim, save path pill, profile switcher pills, inline note + **Back Up Now** + compositor `.progress`, `44px`/`30px` snapshot rows with hover action cluster)
+  - [x] Vitest unit tests + visual verification in browser preview mode
 
 ### [ ] M4 — Dialogs, Settings Sheet, Edge Cases & Full IPC Wiring
 - **Branch:** `milestone/m4-dialogs-wiring`
