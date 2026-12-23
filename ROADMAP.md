@@ -73,16 +73,16 @@ M0 (Scaffold & Contracts) [Sequential — Foundation]
   - [x] `GameDetailView` (hero banner + scrim, save path pill, profile switcher pills, inline note + **Back Up Now** + compositor `.progress`, `44px`/`30px` snapshot rows with hover action cluster)
   - [x] Vitest unit tests + visual verification in browser preview mode
 
-### [ ] M4 — Dialogs, Settings Sheet, Edge Cases & Full IPC Wiring
+### [x] M4 — Dialogs, Settings Sheet, Edge Cases & Full IPC Wiring
 - **Branch:** `milestone/m4-dialogs-wiring`
 - **Execution Mode:** Sequential (after M1 + M2 + M3 are merged)
 - **Spec:** [docs/milestones/M4-dialogs-wiring.md](docs/milestones/M4-dialogs-wiring.md)
 - **Deliverables:**
-  - [ ] `ConfirmDialog` (duplicate backup, live clean-replace restore, delete snapshot, remove game from library)
-  - [ ] `LockWarningDialog` (blocking processes + locked files + Retry)
-  - [ ] `GameEditorDialog` (add/edit game, multi-path native folder picker, process names, custom cover, `isUserCustomized` flag)
-  - [ ] Split-pane `SettingsDialog` (`.modal--sheet` with `.snav` + `.scontent` cards: Storage, Backup, Manifest, Appearance)
-  - [ ] Full end-to-end wiring of all React views to real Rust Tauri commands, `Channel` progress, toasts, and empty/error states
+  - [x] `ConfirmDialog` (duplicate backup, live clean-replace restore, delete snapshot, remove game from library)
+  - [x] `LockWarningDialog` (blocking processes + locked files + Retry)
+  - [x] `GameEditorDialog` (add/edit game, multi-path native folder picker, process names, custom cover, `isUserCustomized` flag)
+  - [x] Split-pane `SettingsDialog` (`.modal--sheet` with `.snav` + `.scontent` cards: Storage, Backup, Manifest, Appearance)
+  - [x] Full end-to-end wiring of all React views to real Rust Tauri commands, `Channel` progress, toasts, and empty/error states
 
 ### [ ] M5 — Hardening, Impeccable + Prism UI Audit & Release Readiness
 - **Branch:** `milestone/m5-polish-verify`

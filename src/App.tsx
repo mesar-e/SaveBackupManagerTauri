@@ -2,17 +2,34 @@ import { FolderPlus } from "lucide-react";
 import { EmptyState } from "./components/common/EmptyState";
 import { ToastViewport } from "./components/common/ToastViewport";
 import { GameDetailView } from "./components/detail/GameDetailView";
+import { ConfirmDialog } from "./components/dialogs/ConfirmDialog";
+import { GameEditorDialog } from "./components/dialogs/GameEditorDialog";
+import { LockWarningDialog } from "./components/dialogs/LockWarningDialog";
+import { SettingsDialog } from "./components/dialogs/SettingsDialog";
 import { GameCardGrid } from "./components/library/GameCardGrid";
 import { SheetToolbar } from "./components/shell/SheetToolbar";
 import { SidebarRail } from "./components/shell/SidebarRail";
 import { WindowChrome } from "./components/shell/WindowChrome";
-import { useAppState } from "./hooks/useAppState";
+import { useAppState, type ConfirmKind } from "./hooks/useAppState";
 
 export function App() {
   const app = useAppState();
   const layoutMode = app.settings?.layoutMode ?? "MasterDetail";
 
   const showGrid = layoutMode === "CardGrid" && !app.gridDrillInId;
+
+  const handleConfirm = (state: ConfirmKind) => {
+    app.setConfirmState(null);
+    if (state.kind === "duplicate") {
+      void app.executeBackup(state.game, state.note, true);
+    } else if (state.kind === "restore") {
+      void app.executeRestore(state.game, state.snapshot);
+    } else if (state.kind === "deleteSnapshot") {
+      void app.executeDeleteSnapshot(state.snapshot);
+    } else if (state.kind === "removeGame") {
+      void app.executeRemoveGame(state.game);
+    }
+  };
 
   return (
     <WindowChrome
@@ -121,6 +138,37 @@ export function App() {
           )}
         </div>
       </main>
+
+      <ConfirmDialog
+        state={app.confirmState}
+        onCancel={() => app.setConfirmState(null)}
+        onConfirm={handleConfirm}
+      />
+
+      <LockWarningDialog
+        state={app.lockWarning}
+        onClose={() => app.setLockWarning(null)}
+      />
+
+      <GameEditorDialog
+        state={app.gameEditor}
+        onClose={() => app.setGameEditor(null)}
+        onSave={app.handleSaveGame}
+      />
+
+      {app.settings ? (
+        <SettingsDialog
+          open={app.settingsOpen}
+          settings={app.settings}
+          isUpdatingManifest={app.isUpdatingManifest}
+          isDiscovering={app.isDiscovering}
+          onClose={() => app.setSettingsOpen(false)}
+          onUpdate={app.handleUpdateSettings}
+          onOpenFolder={app.handleOpenFolder}
+          onUpdateManifest={app.handleUpdateManifest}
+          onRescanLibrary={app.handleRefreshLibrary}
+        />
+      ) : null}
 
       <ToastViewport toasts={app.toasts} onDismiss={app.dismissToast} />
     </WindowChrome>
