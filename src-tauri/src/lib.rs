@@ -1,10 +1,13 @@
 pub mod commands;
 pub mod config;
+pub mod covers;
+pub mod discovery;
 pub mod engine;
 pub mod error;
 pub mod models;
 
-use std::sync::Arc;
+use std::collections::HashSet;
+use std::sync::{Arc, Mutex};
 
 use config::store::ConfigStore;
 use engine::cancel::OperationRegistry;
@@ -12,6 +15,7 @@ use engine::cancel::OperationRegistry;
 pub struct AppState {
     pub config: ConfigStore,
     pub operations: Arc<OperationRegistry>,
+    pub cover_misses: Arc<Mutex<HashSet<String>>>,
 }
 
 impl AppState {
@@ -19,6 +23,7 @@ impl AppState {
         Self {
             config,
             operations: Arc::new(OperationRegistry::new()),
+            cover_misses: Arc::new(Mutex::new(HashSet::new())),
         }
     }
 }

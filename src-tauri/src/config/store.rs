@@ -50,7 +50,7 @@ impl ConfigStore {
     }
 
     pub fn covers_dir(&self) -> PathBuf {
-        self.root_dir.join("covers")
+        self.root_dir.join("cache").join("covers")
     }
 
     pub fn manifest_cache_path(&self) -> PathBuf {

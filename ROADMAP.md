@@ -49,17 +49,17 @@ M0 (Scaffold & Contracts) [Sequential — Foundation]
   - [x] Snapshot listing, note editing, and deletion commands
   - [x] Full Rust unit & integration test suite (`tempfile::TempDir`)
 
-### [ ] M2 — Ludusavi Manifest, Cross-Platform Path Resolver, Discovery & Cover Art
+### [x] M2 — Ludusavi Manifest, Cross-Platform Path Resolver, Discovery & Cover Art
 - **Branch:** `milestone/m2-discovery-covers`
 - **Execution Mode:** Parallelizable with M1 & M3 (after M0)
 - **Spec:** [docs/milestones/M2-discovery-covers.md](docs/milestones/M2-discovery-covers.md)
 - **Deliverables:**
-  - [ ] Full compacted cross-platform `src-tauri/resources/manifest.json.gz` + repeatable `scripts/build-manifest.mjs`
-  - [ ] `ManifestRepository` (cached `manifest.json` → bundled `.gz` fallback + on-demand atomic `update_manifest`)
-  - [ ] Cross-platform `PathResolver` (Windows/Linux/macOS placeholders, Steam `userdata` discovery, `<storeUserId>`/`*` wildcard expansion)
-  - [ ] `GameDiscoveryService` (merge with `games.json`, `isCustomGame`/`isUserCustomized` protection, live-OR-backup pruning rule)
-  - [ ] 5-tier async `CoverArtService` (custom → disk cache → Steam local cache → Steam API/CDN with session-miss short-circuit → fallback)
-  - [ ] Rust unit tests for path resolution, wildcards, merge/pruning, and cover fallback
+  - [x] Full compacted cross-platform `src-tauri/resources/manifest.json.gz` + repeatable `scripts/build-manifest.mjs`
+  - [x] `ManifestRepository` (cached `manifest.json` → bundled `.gz` fallback + on-demand atomic `update_manifest`)
+  - [x] Cross-platform `PathResolver` (Windows/Linux/macOS placeholders, Steam `userdata` discovery, `<storeUserId>`/`*` wildcard expansion)
+  - [x] `GameDiscoveryService` (merge with `games.json`, `isCustomGame`/`isUserCustomized` protection, live-OR-backup pruning rule)
+  - [x] 5-tier async `CoverArtService` (custom → disk cache → Steam local cache → Steam API/CDN with session-miss short-circuit → fallback)
+  - [x] Rust unit tests for path resolution, wildcards, merge/pruning, and cover fallback
 
 ### [ ] M3 — Prism UI Desktop Shell, Dual Layouts & Live Theme Engine
 - **Branch:** `milestone/m3-ui-shell`
