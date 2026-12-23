@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "./design/fonts.css";
+@import "./design/tokens.css";
+@import "./design/base.css";
+@import "./design/components.css";
+
+@theme inline {
+  /* Fonts */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Surfaces & Canvas */
+  --color-canvas: var(--bg-canvas);
+  --color-sunken: var(--surface-sunken);
+  --color-surface: var(--surface-base);
+  --color-raised: var(--surface-raised);
+  --color-overlay: var(--surface-overlay);
+  --color-inverse: var(--surface-inverse);
+
+  /* Text */
+  --color-fg: var(--text-primary);
+  --color-fg-secondary: var(--text-secondary);
+  --color-fg-tertiary: var(--text-tertiary);
+  --color-fg-disabled: var(--text-disabled);
+  --color-fg-inverse: var(--text-inverse);
+
+  /* Borders & Lines */
+  --color-line-subtle: var(--border-subtle);
+  --color-line: var(--border-default);
+  --color-line-strong: var(--border-strong);
+  --color-divider: var(--divider);
+
+  /* Accent */
+  --color-accent: var(--accent);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-hover: var(--accent-solid-hover);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-softer: var(--accent-softer);
+  --color-accent-border: var(--accent-border);
+  --color-accent-2: var(--accent-2);
+
+  /* Status */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-neutral: var(--neutral);
+
+  /* Radii */
+  --radius-control: var(--radius-control);
+  --radius-row: var(--radius-row);
+  --radius-panel: var(--radius-panel);
+  --radius-dialog: var(--radius-dialog);
+  --radius-menu: var(--radius-menu);
+
+  /* Shadows */
+  --shadow-1: var(--shadow-1);
+  --shadow-2: var(--shadow-2);
+  --shadow-3: var(--shadow-3);
+  --shadow-4: var(--shadow-4);
+  --shadow-sheet: var(--shadow-sheet);
+  --shadow-focus: var(--focus-ring);
+
+  /* Spacing / Heights */
+  --spacing-sidebar: var(--sidebar-w);
+  --spacing-sidebar-rail: var(--sidebar-w-collapsed);
+  --spacing-toolbar: var(--toolbar-h);
+  --spacing-statusbar: var(--statusbar-h);
+}
+
+/* Frameless window radii (OS-aware) */
+:root {
+  --win-radius: 12px;
+}
+:root[data-os="windows"] {
+  --win-radius: 8px;
+}
+:root[data-os="mac"] {
+  --win-radius: 11px;
+}
+
+html[data-window="main"],
+html[data-window="main"] body {
+  background: transparent;
+}
+
+html[data-window="main"] .win {
+  border-radius: var(--win-radius);
+  isolation: isolate;
+}
+
+html[data-window="main"] .win::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+  pointer-events: none;
+  z-index: 2147483000;
+}
+
+html[data-window="main"][data-maximized] {
+  --win-radius: 0px;
+}
+
+/* Browser preview mode: give window subtle dark/light backdrop outside rounded corners */
+html[data-preview="true"],
+html[data-preview="true"] body {
+  background: var(--bg-canvas);
+}
+
+html[data-preview="true"] .win {
+  border-radius: 0;
+}
+
+html[data-preview="true"] .win::after {
+  display: none;
+}
+
+/* Override sidebar width per spec (248px floating glass sidebar) */
+:root {
+  --sidebar-w: 248px;
+}

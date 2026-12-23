@@ -23,18 +23,18 @@ M0 (Scaffold & Contracts) [Sequential — Foundation]
 
 ## Milestones
 
-### [ ] M0 — Tauri v2 + React 19 + Prism UI Scaffold & Contracts
+### [x] M0 — Tauri v2 + React 19 + Prism UI Scaffold & Contracts
 - **Branch:** `milestone/m0-scaffold`
 - **Execution Mode:** Sequential (Foundation — unlocks M1, M2, M3)
 - **Spec:** [docs/milestones/M0-scaffold.md](docs/milestones/M0-scaffold.md)
 - **Deliverables:**
-  - [ ] Tauri v2 + Vite + React 19 + TypeScript + Tailwind CSS v4 + Vitest scaffold
-  - [ ] Vendored Prism UI assets (`src/design/`) + local Inter & JetBrains Mono variable fonts + `@theme inline` bridge
-  - [ ] Frameless cross-platform window config (`tauri.conf.json`) + plugins (`dialog`, `opener`)
-  - [ ] Locked Rust ↔ TypeScript IPC contracts (`src-tauri/src/models.rs` ↔ `src/types/ipc.ts`)
-  - [ ] Cross-platform atomic JSON store (`settings.json`, `games.json`) under `SaveBackupManagerTauri` config dir
-  - [ ] Mocked browser preview IPC layer (`src/lib/ipc.ts`, `src/lib/mockIpc.ts`)
-  - [ ] Passing `cargo check`, `cargo clippy -- -D warnings`, `cargo test`, `tsc --noEmit`, `npm test`, `npm run build`
+  - [x] Tauri v2 + Vite + React 19 + TypeScript + Tailwind CSS v4 + Vitest scaffold
+  - [x] Vendored Prism UI assets (`src/design/`) + local Inter & JetBrains Mono variable fonts + `@theme inline` bridge
+  - [x] Frameless cross-platform window config (`tauri.conf.json`) + plugins (`dialog`, `opener`)
+  - [x] Locked Rust ↔ TypeScript IPC contracts (`src-tauri/src/models.rs` ↔ `src/types/ipc.ts`)
+  - [x] Cross-platform atomic JSON store (`settings.json`, `games.json`) under `SaveBackupManagerTauri` config dir
+  - [x] Mocked browser preview IPC layer (`src/lib/ipc.ts`, `src/lib/mockIpc.ts`)
+  - [x] Passing `cargo check`, `cargo clippy -- -D warnings`, `cargo test`, `tsc --noEmit`, `npm test`, `npm run build`
 
 ### [ ] M1 — Rust Core Engine (Sanitizer, SHA-256, Locks, Backup & Restore)
 - **Branch:** `milestone/m1-core-engine`
