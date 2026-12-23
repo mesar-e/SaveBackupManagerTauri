@@ -67,33 +67,6 @@ Grab the latest Windows build from the [**Releases**](https://github.com/mesar-e
 
 ---
 
-## Building from Source
-
-### Prerequisites
-- [Node.js](https://nodejs.org/) 20+
-- [Rust](https://rustup.rs/) (stable toolchain)
-- Platform Tauri v2 build tools (Windows: Visual Studio C++ Build Tools; Linux: `webkit2gtk` + `libayatana-appindicator`; macOS: Xcode Command Line Tools)
-
-### Commands
-```bash
-# Install frontend dependencies
-npm install
-
-# Run native desktop app in development mode
-npm run tauri dev
-
-# Run browser UI preview (mocked IPC, no native window required)
-npm run dev
-
-# Run Rust & Frontend tests
-cd src-tauri && cargo test && cd ..
-npm run test -- --run
-
-# Build production release & installers
-npm run tauri build
-```
-
----
 
 ## Backup & Config Paths
 
