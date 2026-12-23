@@ -253,6 +253,24 @@ where
 
         if let Some(parent) = dest_path.parent() {
             fs::create_dir_all(parent)?;
+            if !ctx.single_file_slots.contains(slot_idx) {
+                fs::create_dir_all(root)?;
+                let canon_root = fs::canonicalize(root)?;
+                let canon_parent = fs::canonicalize(parent)?;
+                if !canon_parent.starts_with(&canon_root) {
+                    return Err(AppError::Security(format!(
+                        "Refusing to extract through symlink outside target root: '{rel}'"
+                    )));
+                }
+            }
+        }
+
+        if let Ok(existing_meta) = fs::symlink_metadata(&dest_path) {
+            if existing_meta.file_type().is_symlink() {
+                return Err(AppError::Security(format!(
+                    "Refusing to overwrite symlink during restore: '{rel}'"
+                )));
+            }
         }
 
         let mut entry = archive
@@ -261,18 +279,26 @@ where
         let mtime = zip_datetime_to_system_time(entry.last_modified());
 
         let mut out = File::create(&dest_path)?;
-        loop {
-            if ctx.cancel_flag.load(Ordering::Relaxed) {
-                return Err(AppError::Cancelled("Restore cancelled by user.".into()));
+        let copy_res: AppResult<()> = (|| {
+            loop {
+                if ctx.cancel_flag.load(Ordering::Relaxed) {
+                    return Err(AppError::Cancelled("Restore cancelled by user.".into()));
+                }
+                let read = entry.read(&mut buf)?;
+                if read == 0 {
+                    break;
+                }
+                out.write_all(&buf[..read])?;
+                processed_bytes = processed_bytes.saturating_add(read as u64);
             }
-            let read = entry.read(&mut buf)?;
-            if read == 0 {
-                break;
-            }
-            out.write_all(&buf[..read])?;
-            processed_bytes = processed_bytes.saturating_add(read as u64);
+            out.sync_all()?;
+            Ok(())
+        })();
+        if let Err(err) = copy_res {
+            drop(out);
+            let _ = fs::remove_file(&dest_path);
+            return Err(err);
         }
-        out.sync_all()?;
 
         if let Some(st) = mtime {
             let _ = out.set_modified(st);

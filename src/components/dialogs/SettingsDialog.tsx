@@ -401,11 +401,12 @@ export function SettingsDialog({
                               }}
                             >
                               <span
-                                className="swatch-btn__dot"
-                                style={{
-                                  background:
-                                    preset.hex ?? settings.customAccentHex,
-                                }}
+                                className={`swatch-btn__dot ${preset.id === "custom" ? "swatch-btn__dot--custom" : ""}`}
+                                style={
+                                  preset.id === "custom"
+                                    ? undefined
+                                    : { background: preset.hex }
+                                }
                               />
                             </button>
                           );

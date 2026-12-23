@@ -334,13 +334,40 @@ where
     })
 }
 
-pub fn update_snapshot_note(zip_path: &Path, note: Option<String>) -> AppResult<SnapshotInfo> {
+fn validate_snapshot_in_root(backup_root: &Path, zip_path: &Path) -> AppResult<PathBuf> {
+    let is_zip = zip_path
+        .extension()
+        .and_then(|e| e.to_str())
+        .map(|e| e.eq_ignore_ascii_case("zip"))
+        .unwrap_or(false);
+    if !is_zip {
+        return Err(AppError::InvalidInput(
+            "Only .zip snapshot archives are supported.".into(),
+        ));
+    }
     if !zip_path.exists() {
         return Err(AppError::NotFound(format!(
             "Snapshot '{}' not found.",
             zip_path.display()
         )));
     }
+    let canon_root = fs::canonicalize(backup_root)?;
+    let canon_target = fs::canonicalize(zip_path)?;
+    if !canon_target.starts_with(&canon_root) {
+        return Err(AppError::Security(
+            "Refusing to modify snapshot outside the configured backup root.".into(),
+        ));
+    }
+    Ok(canon_target)
+}
+
+pub fn update_snapshot_note(
+    backup_root: &Path,
+    zip_path: &Path,
+    note: Option<String>,
+) -> AppResult<SnapshotInfo> {
+    let safe_path = validate_snapshot_in_root(backup_root, zip_path)?;
+    let zip_path = safe_path.as_path();
 
     let src_file = File::open(zip_path)?;
     let mut archive =
@@ -416,7 +443,10 @@ pub fn update_snapshot_note(zip_path: &Path, note: Option<String>) -> AppResult<
         {
             if zip_path.exists() {
                 let _ = fs::remove_file(zip_path);
-                fs::rename(&tmp_path, zip_path)?;
+                if let Err(retry_err) = fs::rename(&tmp_path, zip_path) {
+                    let _ = fs::remove_file(&tmp_path);
+                    return Err(retry_err.into());
+                }
                 let compressed_bytes = fs::metadata(zip_path)?.len();
                 return Ok(SnapshotInfo {
                     zip_path: zip_path.to_string_lossy().into_owned(),
@@ -438,29 +468,7 @@ pub fn update_snapshot_note(zip_path: &Path, note: Option<String>) -> AppResult<
 }
 
 pub fn delete_snapshot(backup_root: &Path, zip_path: &Path) -> AppResult<()> {
-    let is_zip = zip_path
-        .extension()
-        .and_then(|e| e.to_str())
-        .map(|e| e.eq_ignore_ascii_case("zip"))
-        .unwrap_or(false);
-    if !is_zip {
-        return Err(AppError::InvalidInput(
-            "Only .zip snapshot archives can be deleted.".into(),
-        ));
-    }
-    if !zip_path.exists() {
-        return Err(AppError::NotFound(format!(
-            "Snapshot '{}' not found.",
-            zip_path.display()
-        )));
-    }
-    let canon_root = fs::canonicalize(backup_root)?;
-    let canon_target = fs::canonicalize(zip_path)?;
-    if !canon_target.starts_with(&canon_root) {
-        return Err(AppError::Security(
-            "Refusing to delete snapshot outside the configured backup root.".into(),
-        ));
-    }
+    let canon_target = validate_snapshot_in_root(backup_root, zip_path)?;
     fs::remove_file(canon_target)?;
     Ok(())
 }
@@ -541,7 +549,7 @@ mod tests {
         );
 
         // Update note atomically
-        let updated = update_snapshot_note(Path::new(&snap.zip_path), Some("Boss fight".into())).unwrap();
+        let updated = update_snapshot_note(&backups, Path::new(&snap.zip_path), Some("Boss fight".into())).unwrap();
         assert_eq!(updated.metadata.note.as_deref(), Some("Boss fight"));
 
         let listed = list_snapshots(&backups, &game.name, "Default").unwrap();

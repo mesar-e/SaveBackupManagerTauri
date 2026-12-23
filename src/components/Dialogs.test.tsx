@@ -78,9 +78,11 @@ describe("M4 dialogs & end-to-end flows", () => {
     fireEvent.click(screen.getByRole("button", { name: "Compact" }));
     fireEvent.click(screen.getByRole("switch", { name: "Reduce transparency" }));
 
-    expect(document.documentElement.getAttribute("data-theme")).toBe("light");
-    expect(document.documentElement.getAttribute("data-density")).toBe("compact");
-    expect(document.documentElement.classList.contains("no-blur")).toBe(true);
+    await waitFor(() => {
+      expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+      expect(document.documentElement.getAttribute("data-density")).toBe("compact");
+      expect(document.documentElement.classList.contains("no-blur")).toBe(true);
+    });
   });
 
   it("marks auto-detected game as Customized when editing its save path", async () => {

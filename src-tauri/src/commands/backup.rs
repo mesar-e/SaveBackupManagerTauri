@@ -102,12 +102,14 @@ pub async fn list_snapshots(
 
 #[tauri::command]
 pub async fn update_snapshot_note(
-    _state: State<'_, AppState>,
+    state: State<'_, AppState>,
     zip_path: String,
     note: Option<String>,
 ) -> AppResult<SnapshotInfo> {
+    let settings = state.config.load_settings()?;
+    let backup_root = PathBuf::from(settings.backup_root_path);
     let path = PathBuf::from(zip_path);
-    tokio::task::spawn_blocking(move || archive::update_snapshot_note(&path, note))
+    tokio::task::spawn_blocking(move || archive::update_snapshot_note(&backup_root, &path, note))
         .await
         .map_err(|e| AppError::Other(e.to_string()))?
 }

@@ -84,12 +84,12 @@ M0 (Scaffold & Contracts) [Sequential — Foundation]
   - [x] Split-pane `SettingsDialog` (`.modal--sheet` with `.snav` + `.scontent` cards: Storage, Backup, Manifest, Appearance)
   - [x] Full end-to-end wiring of all React views to real Rust Tauri commands, `Channel` progress, toasts, and empty/error states
 
-### [ ] M5 — Hardening, Impeccable + Prism UI Audit & Release Readiness
+### [x] M5 — Hardening, Impeccable + Prism UI Audit & Release Readiness
 - **Branch:** `milestone/m5-polish-verify`
 - **Execution Mode:** Sequential (Final Gate)
 - **Spec:** [docs/milestones/M5-polish-verify.md](docs/milestones/M5-polish-verify.md)
 - **Deliverables:**
-  - [ ] Full Rust + TypeScript + Vitest + Clippy green gate
-  - [ ] Prism UI & Impeccable Operate-mode visual audit (dark/light, compact/comfortable, `.no-blur`, `prefers-reduced-motion`, z-index above modals, ≤ 6 blurred surfaces, zero `backdrop-filter` on rows/cards)
-  - [ ] End-to-end verification checklist (discovery, backup, SHA-256 dedupe, lock block, live restore + `pre-restore`, 1:1 sandbox restore, manifest update, theme persistence)
-  - [ ] `DESIGN.md` generated/verified from built system + `tauri build` verification
+  - [x] Full Rust + TypeScript + Vitest + Clippy green gate
+  - [x] Prism UI & Impeccable Operate-mode visual audit (dark/light, compact/comfortable, `.no-blur`, `prefers-reduced-motion`, z-index above modals, ≤ 6 blurred surfaces, zero `backdrop-filter` on rows/cards)
+  - [x] End-to-end verification checklist (discovery, backup, SHA-256 dedupe, lock block, live restore + `pre-restore`, 1:1 sandbox restore, manifest update, theme persistence)
+  - [x] `DESIGN.md` generated/verified from built system + `tauri build` verification
