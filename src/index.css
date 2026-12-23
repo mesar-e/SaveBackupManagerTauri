@@ -119,7 +119,9 @@ html[data-preview="true"] .win::after {
   display: none;
 }
 
-/* Override sidebar width per spec (248px floating glass sidebar) */
+/* Override sidebar width for SaveBackupManager's docked library rail */
 :root {
-  --sidebar-w: 248px;
+  --sidebar-w: 268px;
+  --sidebar-w-collapsed: 64px;
+  --bg-ambient: none;
 }

@@ -46,6 +46,8 @@ pub fn run() {
             commands::config::create_profile,
             commands::config::set_active_profile,
             commands::config::open_folder,
+            commands::config::reveal_in_folder,
+            commands::config::is_fullscreen_app_active,
             commands::backup::precheck_backup,
             commands::backup::create_backup,
             commands::backup::cancel_operation,

@@ -5,7 +5,7 @@ use walkdir::WalkDir;
 
 use crate::config::store::ConfigStore;
 use crate::discovery::manifest::{load_manifest, CompactManifest, ManifestGame};
-use crate::discovery::path_resolver::OsPathContext;
+use crate::discovery::path_resolver::{strip_verbatim_str, OsPathContext};
 use crate::engine::sanitizer::sanitize_name;
 use crate::error::AppResult;
 use crate::models::{GameEntry, GamesStore};
@@ -48,6 +48,13 @@ pub fn merge_manifest_games(
 
     // 1. Reconcile existing games in games.json
     for mut game in existing_games {
+        // Normalize any legacy Windows verbatim prefixes (\\?\C:\...) stored in games.json.
+        game.save_paths = game
+            .save_paths
+            .into_iter()
+            .map(|p| strip_verbatim_str(&p))
+            .collect();
+
         let matched = by_id
             .get(&game.id)
             .or_else(|| by_name.get(&game.name.to_lowercase()));

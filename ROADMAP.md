@@ -93,3 +93,13 @@ M0 (Scaffold & Contracts) [Sequential — Foundation]
   - [x] Prism UI & Impeccable Operate-mode visual audit (dark/light, compact/comfortable, `.no-blur`, `prefers-reduced-motion`, z-index above modals, ≤ 6 blurred surfaces, zero `backdrop-filter` on rows/cards)
   - [x] End-to-end verification checklist (discovery, backup, SHA-256 dedupe, lock block, live restore + `pre-restore`, 1:1 sandbox restore, manifest update, theme persistence)
   - [x] `DESIGN.md` generated/verified from built system + `tauri build` verification
+
+### [x] M6 — Visual Identity Overhaul, Cover Art Fixes, Reveal Backup & React Bits Ambient Backgrounds
+- **Branch:** `main` (local execution)
+- **Spec:** [.gemini/plans/m6-identity-covers-ambient.md](.gemini/plans/m6-identity-covers-ambient.md)
+- **Deliverables:**
+  - [x] Cover art asset protocol scope (`["**"]`), CSP `https://asset.localhost`, `CoverArt` `failed` reset on `src` change, and Windows `\\?\` verbatim prefix stripping
+  - [x] Cross-platform `reveal_in_folder` Rust command + frontend IPC + snapshot row **Reveal in Folder** action button
+  - [x] Distinct unified full-bleed SaveBackupManager shell (`AppTopBar` 44px, flush docked `268px` library rail, `44×24` cover thumbs, `190px` cinematic hero, inline vault timeline snapshot rows, pink corner glow removed)
+  - [x] React Bits Ambient Background system (`Aurora`, `Shape Grid`, `Particle Rays`, `Magic Rings`, `Off`) with accent-synced `getAmbientPalette`, focus/visibility/reduced-motion auto-pause, backwards-compatible `AppSettings.ambientBackground`, and Settings UI selector
+  - [x] Passing Rust (`cargo check`, `clippy -- -D warnings`, 24/24 tests), Frontend (`tsc --noEmit`, 21/21 Vitest tests, `vite build`), and browser visual verification

@@ -10,3 +10,13 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# AI agent instructions & local plans
+GEMINI.md
+.gemini/
+
+# Compiled release binaries / installers
+*.exe
+*.msi
+*.dmg
+*.AppImage

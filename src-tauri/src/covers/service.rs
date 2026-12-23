@@ -7,6 +7,7 @@ use std::time::Duration;
 use serde::Deserialize;
 
 use crate::config::store::write_bytes_atomic;
+use crate::discovery::path_resolver::strip_verbatim_str;
 use crate::engine::sanitizer::sanitize_name;
 use crate::models::GameEntry;
 
@@ -42,16 +43,17 @@ pub fn check_local_cover_tiers(
 ) -> Option<String> {
     // Tier 1: Custom cover path
     if let Some(ref custom) = game.custom_cover_path {
-        let p = Path::new(custom);
+        let clean = strip_verbatim_str(custom);
+        let p = Path::new(&clean);
         if p.is_file() {
-            return Some(custom.clone());
+            return Some(clean);
         }
     }
 
     // Tier 2: Disk cache
     let cached = covers_dir.join(format!("{}.jpg", sanitize_name(&game.id)));
     if cached.is_file() {
-        return Some(cached.to_string_lossy().into_owned());
+        return Some(strip_verbatim_str(&cached.to_string_lossy()));
     }
 
     // Tier 3: Local Steam library cache
@@ -62,7 +64,7 @@ pub fn check_local_cover_tiers(
                 .join("librarycache")
                 .join(format!("{app_id}_header.jpg"));
             if legacy.is_file() {
-                return Some(legacy.to_string_lossy().into_owned());
+                return Some(strip_verbatim_str(&legacy.to_string_lossy()));
             }
             let modern = root
                 .join("appcache")
@@ -70,7 +72,7 @@ pub fn check_local_cover_tiers(
                 .join(app_id.to_string())
                 .join("header.jpg");
             if modern.is_file() {
-                return Some(modern.to_string_lossy().into_owned());
+                return Some(strip_verbatim_str(&modern.to_string_lossy()));
             }
         }
     }
@@ -161,7 +163,7 @@ pub async fn resolve_cover_art(
                             let _ = fs::create_dir_all(parent);
                         }
                         if write_bytes_atomic(&cached, &bytes).is_ok() {
-                            return Some(cached.to_string_lossy().into_owned());
+                            return Some(strip_verbatim_str(&cached.to_string_lossy()));
                         }
                     }
                 }
@@ -200,7 +202,10 @@ mod tests {
         let steam = tmp.path().join("Steam");
         let custom_file = tmp.path().join("custom.png");
         let cached_file = covers.join("demo-game.jpg");
-        let steam_header = steam.join("appcache/librarycache/42_header.jpg");
+        let steam_header = steam
+            .join("appcache")
+            .join("librarycache")
+            .join("42_header.jpg");
 
         fs::create_dir_all(&covers).unwrap();
         fs::create_dir_all(steam_header.parent().unwrap()).unwrap();

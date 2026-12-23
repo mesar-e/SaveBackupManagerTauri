@@ -6,6 +6,7 @@ interface WindowChromeProps {
   os: DetectedOs;
   layoutMode: UiLayoutMode;
   sidebarCollapsed: boolean;
+  backdrop?: ReactNode;
   children: ReactNode;
 }
 
@@ -13,6 +14,7 @@ export function WindowChrome({
   os,
   layoutMode,
   sidebarCollapsed,
+  backdrop,
   children,
 }: WindowChromeProps) {
   const modeClass =
@@ -23,8 +25,9 @@ export function WindowChrome({
         : "";
 
   return (
-    <div className={`win canvas ${modeClass}`} data-os={os}>
-      {children}
+    <div className={`win sbm-shell ${modeClass}`} data-os={os}>
+      {backdrop}
+      <div className="sbm-frame">{children}</div>
     </div>
   );
 }

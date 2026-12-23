@@ -13,6 +13,7 @@ import {
   precheckBackup,
   removeGame,
   resolveCoverArt,
+  revealInFolder,
   restoreSnapshot,
   restoreToSandbox,
   saveSettings,
@@ -663,6 +664,25 @@ export function useAppState() {
     [pushToast]
   );
 
+  const handleRevealInFolder = useCallback(
+    (path: string) => {
+      void revealInFolder(path)
+        .then(() => {
+          if (!isTauriRuntime()) {
+            pushToast("info", "Reveal in folder (preview)", path);
+          }
+        })
+        .catch((err) => {
+          pushToast(
+            "error",
+            "Could not reveal backup",
+            isAppError(err) ? err.message : String(err)
+          );
+        });
+    },
+    [pushToast]
+  );
+
   return {
     os,
     settings,
@@ -714,5 +734,6 @@ export function useAppState() {
     executeRemoveGame,
     handleCancelOperation,
     handleOpenFolder,
+    handleRevealInFolder,
   };
 }

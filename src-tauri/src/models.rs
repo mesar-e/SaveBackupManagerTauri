@@ -45,6 +45,17 @@ pub enum AccentPreset {
     Custom,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum AmbientBackground {
+    #[default]
+    Aurora,
+    ShapeGrid,
+    ParticleRays,
+    MagicRings,
+    Off,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AppSettings {
@@ -60,6 +71,8 @@ pub struct AppSettings {
     pub accent_preset: AccentPreset,
     pub custom_accent_hex: String,
     pub no_blur: bool,
+    #[serde(default)]
+    pub ambient_background: AmbientBackground,
 }
 
 impl AppSettings {
@@ -89,6 +102,7 @@ impl Default for AppSettings {
             accent_preset: AccentPreset::Ember,
             custom_accent_hex: DEFAULT_ACCENT_HEX.to_string(),
             no_blur: false,
+            ambient_background: AmbientBackground::default(),
         }
     }
 }

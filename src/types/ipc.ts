@@ -12,6 +12,13 @@ export type AccentPreset =
   | "graphite"
   | "custom";
 
+export type AmbientBackground =
+  | "aurora"
+  | "shape-grid"
+  | "particle-rays"
+  | "magic-rings"
+  | "off";
+
 export interface AppSettings {
   schemaVersion: number;
   backupRootPath: string;
@@ -25,6 +32,7 @@ export interface AppSettings {
   accentPreset: AccentPreset;
   customAccentHex: string;
   noBlur: boolean;
+  ambientBackground: AmbientBackground;
 }
 
 export interface GameEntry {

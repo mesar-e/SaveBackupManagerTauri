@@ -72,6 +72,16 @@ export async function openFolder(path: string): Promise<void> {
   return invoke<void>("open_folder", { path });
 }
 
+export async function revealInFolder(path: string): Promise<void> {
+  if (!isTauriRuntime()) return mockIpc.revealInFolder(path);
+  return invoke<void>("reveal_in_folder", { path });
+}
+
+export async function isFullscreenAppActive(): Promise<boolean> {
+  if (!isTauriRuntime()) return false;
+  return invoke<boolean>("is_fullscreen_app_active").catch(() => false);
+}
+
 export async function precheckBackup(
   gameId: string,
   profileName: string
@@ -181,6 +191,16 @@ export async function updateManifest(): Promise<ManifestUpdateResult> {
   return invoke<ManifestUpdateResult>("update_manifest");
 }
 
+export function stripVerbatimPrefix(path: string): string {
+  if (path.startsWith("\\\\?\\UNC\\")) {
+    return `\\\\${path.slice(8)}`;
+  }
+  if (path.startsWith("\\\\?\\")) {
+    return path.slice(4);
+  }
+  return path;
+}
+
 export async function resolveCoverArt(gameId: string): Promise<string | null> {
   if (!isTauriRuntime()) return mockIpc.resolveCoverArt(gameId);
   const pathOrUrl = await invoke<string | null>("resolve_cover_art", { gameId });
@@ -193,5 +213,5 @@ export async function resolveCoverArt(gameId: string): Promise<string | null> {
   ) {
     return pathOrUrl;
   }
-  return convertFileSrc(pathOrUrl);
+  return convertFileSrc(stripVerbatimPrefix(pathOrUrl));
 }

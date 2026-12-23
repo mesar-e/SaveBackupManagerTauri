@@ -23,6 +23,7 @@ interface GameDetailViewProps {
   onSelectProfile: (profileName: string) => void;
   onCreateProfile: (profileName: string) => Promise<void>;
   onBackup: () => void;
+  onRevealInFolder: (snapshot: SnapshotInfo) => void;
   onRestore: (snapshot: SnapshotInfo) => void;
   onSandboxRestore: (snapshot: SnapshotInfo) => void;
   onEditSnapshotNote: (snapshot: SnapshotInfo, note: string | null) => Promise<void>;
@@ -46,6 +47,7 @@ export function GameDetailView({
   onSelectProfile,
   onCreateProfile,
   onBackup,
+  onRevealInFolder,
   onRestore,
   onSandboxRestore,
   onEditSnapshotNote,
@@ -102,11 +104,13 @@ export function GameDetailView({
             />
           ) : (
             <div className="snap-list" role="list">
-              {snapshots.map((snap) => (
+              {snapshots.map((snap, idx) => (
                 <SnapshotRow
                   key={snap.zipPath}
                   snapshot={snap}
+                  isLatest={idx === 0}
                   disabled={busy}
+                  onRevealInFolder={onRevealInFolder}
                   onRestore={onRestore}
                   onSandboxRestore={onSandboxRestore}
                   onEditNote={onEditSnapshotNote}

@@ -116,3 +116,44 @@ pub fn open_folder(app: tauri::AppHandle, path: String) -> AppResult<()> {
         .open_path(trimmed, None::<&str>)
         .map_err(|e| AppError::Other(e.to_string()))
 }
+
+#[tauri::command]
+pub fn reveal_in_folder(app: tauri::AppHandle, path: String) -> AppResult<()> {
+    let clean_path = crate::discovery::path_resolver::strip_verbatim_str(path.trim());
+    if clean_path.is_empty() {
+        return Err(AppError::InvalidInput("Path cannot be empty.".into()));
+    }
+    let target = std::path::Path::new(&clean_path);
+    if !target.exists() {
+        return Err(AppError::NotFound(format!(
+            "Path does not exist: {clean_path}"
+        )));
+    }
+    app.opener()
+        .reveal_item_in_dir(&clean_path)
+        .map_err(|e| AppError::Other(e.to_string()))
+}
+
+#[cfg(windows)]
+#[link(name = "shell32")]
+extern "system" {
+    fn SHQueryUserNotificationState(pquns: *mut i32) -> i32;
+}
+
+/// Returns true when a fullscreen app, D3D/Vulkan/OpenGL game, or presentation mode is active.
+#[tauri::command]
+pub fn is_fullscreen_app_active() -> bool {
+    #[cfg(windows)]
+    {
+        // QUNS_BUSY = 2, QUNS_RUNNING_D3D_FULL_SCREEN = 3, QUNS_PRESENTATION_MODE = 4
+        let mut state: i32 = 0;
+        // SAFETY: SHQueryUserNotificationState writes a valid QUERY_USER_NOTIFICATION_STATE i32 into `state`.
+        let hr = unsafe { SHQueryUserNotificationState(&mut state) };
+        hr == 0 && matches!(state, 2..=4)
+    }
+
+    #[cfg(not(windows))]
+    {
+        false
+    }
+}

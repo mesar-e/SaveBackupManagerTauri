@@ -2,11 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   PanelLeftClose,
   PanelLeftOpen,
-  Plus,
-  RefreshCw,
   Search,
-  Settings,
-  ShieldCheck,
   X,
 } from "lucide-react";
 import type { GameEntry } from "../../types/ipc";
@@ -19,13 +15,9 @@ interface SidebarRailProps {
   searchQuery: string;
   covers: Record<string, string | null>;
   collapsed: boolean;
-  isDiscovering: boolean;
   onToggleCollapse: () => void;
   onSearchChange: (value: string) => void;
   onSelectGame: (gameId: string) => void;
-  onAddGame: () => void;
-  onRefresh: () => void;
-  onOpenSettings: () => void;
 }
 
 export function SidebarRail({
@@ -35,13 +27,9 @@ export function SidebarRail({
   searchQuery,
   covers,
   collapsed,
-  isDiscovering,
   onToggleCollapse,
   onSearchChange,
   onSelectGame,
-  onAddGame,
-  onRefresh,
-  onOpenSettings,
 }: SidebarRailProps) {
   const navRef = useRef<HTMLDivElement>(null);
   const [moreAbove, setMoreAbove] = useState(false);
@@ -64,30 +52,10 @@ export function SidebarRail({
   }, [games.length, collapsed]);
 
   return (
-    <aside className="sidebar glass" aria-label="Game library">
-      <div className="sidebar__header drag-region" data-tauri-drag-region>
+    <aside className="library-rail" aria-label="Game library">
+      <div className="library-rail__top">
         {!collapsed ? (
-          <div className="sidebar__brand">
-            <span className="sidebar__logo" aria-hidden="true">
-              <ShieldCheck size={14} strokeWidth={2.2} />
-            </span>
-            <span className="sidebar__title">SaveBackup</span>
-          </div>
-        ) : null}
-        <button
-          type="button"
-          className="tb-btn no-drag"
-          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          onClick={onToggleCollapse}
-        >
-          {collapsed ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}
-        </button>
-      </div>
-
-      {!collapsed ? (
-        <div className="sidebar__search">
-          <div className="search-wrap">
+          <div className="search-wrap" style={{ flex: 1, minWidth: 0 }}>
             <span className="search-wrap__icon" aria-hidden="true">
               <Search size={13} />
             </span>
@@ -110,8 +78,18 @@ export function SidebarRail({
               </button>
             ) : null}
           </div>
-        </div>
-      ) : null}
+        ) : null}
+
+        <button
+          type="button"
+          className="tb-btn"
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          onClick={onToggleCollapse}
+        >
+          {collapsed ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}
+        </button>
+      </div>
 
       <div
         ref={navRef}
@@ -141,38 +119,6 @@ export function SidebarRail({
             {totalCount === 0 ? "No games found" : "No matching games"}
           </div>
         ) : null}
-      </div>
-
-      <div className="sidebar__footer">
-        <button
-          type="button"
-          className="tb-btn"
-          aria-label="Add custom game"
-          title="Add custom game"
-          onClick={onAddGame}
-        >
-          <Plus size={15} />
-        </button>
-        <button
-          type="button"
-          className="tb-btn"
-          aria-label="Refresh library"
-          title="Rescan installed games"
-          disabled={isDiscovering}
-          onClick={onRefresh}
-        >
-          <RefreshCw size={14} className={isDiscovering ? "animate-spin" : undefined} />
-        </button>
-        {!collapsed ? <span className="spacer" /> : null}
-        <button
-          type="button"
-          className="tb-btn"
-          aria-label="Open settings"
-          title="Settings"
-          onClick={onOpenSettings}
-        >
-          <Settings size={15} />
-        </button>
       </div>
     </aside>
   );

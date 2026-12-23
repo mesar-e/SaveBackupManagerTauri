@@ -30,6 +30,27 @@ impl TargetOs {
     }
 }
 
+/// Strip Windows verbatim path prefixes (`\\?\C:\...` -> `C:\...`, `\\?\UNC\server\share` -> `\\server\share`).
+pub fn strip_verbatim_str(raw: &str) -> String {
+    if let Some(rest) = raw.strip_prefix(r"\\?\UNC\") {
+        format!(r"\\{rest}")
+    } else if let Some(rest) = raw.strip_prefix(r"\\?\") {
+        rest.to_string()
+    } else {
+        raw.to_string()
+    }
+}
+
+pub fn strip_verbatim_prefix(path: &Path) -> PathBuf {
+    let raw = path.to_string_lossy();
+    let cleaned = strip_verbatim_str(&raw);
+    if cleaned.len() == raw.len() {
+        path.to_path_buf()
+    } else {
+        PathBuf::from(cleaned)
+    }
+}
+
 /// Pre-computed OS folder roots and Steam userdata directories, built once per scan.
 #[derive(Debug, Clone)]
 pub struct OsPathContext {
@@ -171,7 +192,8 @@ impl OsPathContext {
             for path in self.expand_template(template) {
                 if path.exists() {
                     let canonical = fs::canonicalize(&path).unwrap_or(path);
-                    resolved.insert(canonical.to_string_lossy().into_owned());
+                    let cleaned = strip_verbatim_prefix(&canonical);
+                    resolved.insert(cleaned.to_string_lossy().into_owned());
                 }
             }
         }
@@ -387,5 +409,20 @@ mod tests {
 
         let expanded_home = ctx.expand_template("<home>/.game/saves");
         assert_eq!(expanded_home.len(), 1);
+    }
+
+    #[test]
+    fn strips_windows_verbatim_prefixes() {
+        assert_eq!(strip_verbatim_str(r"\\?\C:\Users\Player\Saves"), r"C:\Users\Player\Saves");
+        assert_eq!(
+            strip_verbatim_str(r"\\?\UNC\server\share\saves"),
+            r"\\server\share\saves"
+        );
+        assert_eq!(strip_verbatim_str(r"C:\Normal\Path"), r"C:\Normal\Path");
+        assert_eq!(strip_verbatim_str("/home/user/saves"), "/home/user/saves");
+        assert_eq!(
+            strip_verbatim_prefix(Path::new(r"\\?\C:\foo")),
+            PathBuf::from(r"C:\foo")
+        );
     }
 }

@@ -32,6 +32,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   accentPreset: "ember",
   customAccentHex: DEFAULT_ACCENT_HEX,
   noBlur: false,
+  ambientBackground: "aurora",
 };
 
 function sanitizeId(value: string): string {
@@ -531,6 +532,10 @@ export const mockIpc = {
   },
 
   async openFolder(_path: string): Promise<void> {
+    // No-op in browser preview mode.
+  },
+
+  async revealInFolder(_path: string): Promise<void> {
     // No-op in browser preview mode.
   },
 

@@ -242,4 +242,24 @@ mod tests {
         store.remove_game("elden-ring").unwrap();
         assert!(store.get_games().unwrap().is_empty());
     }
+
+    #[test]
+    fn settings_deserializes_legacy_json_without_ambient_background() {
+        let legacy = r##"{
+            "schemaVersion": 1,
+            "backupRootPath": "C:\\Backups",
+            "compressionLevel": "Fastest",
+            "checkRunningProcesses": true,
+            "manifestUrl": "https://example.com/manifest.yaml",
+            "lastManifestUpdatedUtc": null,
+            "layoutMode": "MasterDetail",
+            "themeMode": "dark",
+            "density": "comfortable",
+            "accentPreset": "ember",
+            "customAccentHex": "#FF6B35",
+            "noBlur": false
+        }"##;
+        let parsed: AppSettings = serde_json::from_str(legacy).unwrap();
+        assert_eq!(parsed.ambient_background, crate::models::AmbientBackground::Aurora);
+    }
 }

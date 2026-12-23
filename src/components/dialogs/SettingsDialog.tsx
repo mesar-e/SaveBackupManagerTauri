@@ -14,6 +14,7 @@ import { pickFolder } from "../../lib/dialogs";
 import { formatTimestamp } from "../../lib/format";
 import { ACCENT_PRESET_OPTIONS } from "../../lib/theme";
 import type {
+  AmbientBackground,
   AppSettings,
   CompressionLevel,
   DensityMode,
@@ -40,7 +41,7 @@ const SECTIONS: { id: SettingsSection; label: string; icon: typeof HardDrive; ke
   { id: "storage", label: "Storage", icon: HardDrive, keywords: "backup root folder path open browse" },
   { id: "backup", label: "Backup & Safety", icon: ShieldCheck, keywords: "compression zip process lock check" },
   { id: "manifest", label: "Manifest & Discovery", icon: Database, keywords: "ludusavi url update rescan library" },
-  { id: "appearance", label: "Appearance", icon: Palette, keywords: "theme dark light obsidian porcelain density compact accent color blur transparency layout grid" },
+  { id: "appearance", label: "Appearance", icon: Palette, keywords: "theme dark light obsidian porcelain density compact accent color blur transparency layout grid ambient background aurora rings rays" },
 ];
 
 export function SettingsDialog({
@@ -313,7 +314,7 @@ export function SettingsDialog({
                       <div className="srow__txt">
                         <div className="srow__t1">Library Layout</div>
                         <div className="srow__t2">
-                          Floating sidebar list or full-width card grid.
+                          Docked library rail or full-width card grid.
                         </div>
                       </div>
                       <div className="segmented segmented--sm" role="group" aria-label="Library layout">
@@ -368,6 +369,38 @@ export function SettingsDialog({
                         className={`switch ${settings.noBlur ? "on" : ""}`}
                         onClick={() => void onUpdate({ noBlur: !settings.noBlur })}
                       />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h2 className="sgroup__title">Ambient Background</h2>
+                  <div className="card">
+                    <div className="srow srow--start" style={{ flexDirection: "column", alignItems: "stretch", gap: "10px" }}>
+                      <div className="segmented segmented--sm" role="group" aria-label="Ambient background" style={{ flexWrap: "wrap", alignSelf: "flex-start" }}>
+                        {(
+                          [
+                            { id: "aurora", label: "Aurora" },
+                            { id: "shape-grid", label: "Shape Grid" },
+                            { id: "particle-rays", label: "Particle Rays" },
+                            { id: "magic-rings", label: "Magic Rings" },
+                            { id: "off", label: "Off" },
+                          ] as { id: AmbientBackground; label: string }[]
+                        ).map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            className={`segmented__item ${(settings.ambientBackground ?? "aurora") === opt.id ? "on" : ""}`}
+                            aria-pressed={(settings.ambientBackground ?? "aurora") === opt.id}
+                            onClick={() => void onUpdate({ ambientBackground: opt.id })}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                      <span className="field__hint">
+                        Automatically pauses when minimized or while a fullscreen game is active.
+                      </span>
                     </div>
                   </div>
                 </div>

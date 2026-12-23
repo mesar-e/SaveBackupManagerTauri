@@ -1,4 +1,5 @@
-import { FolderPlus } from "lucide-react";
+import { FolderPlus, Search, X } from "lucide-react";
+import { AmbientBackdrop } from "./components/backgrounds/AmbientBackdrop";
 import { EmptyState } from "./components/common/EmptyState";
 import { ToastViewport } from "./components/common/ToastViewport";
 import { GameDetailView } from "./components/detail/GameDetailView";
@@ -7,7 +8,7 @@ import { GameEditorDialog } from "./components/dialogs/GameEditorDialog";
 import { LockWarningDialog } from "./components/dialogs/LockWarningDialog";
 import { SettingsDialog } from "./components/dialogs/SettingsDialog";
 import { GameCardGrid } from "./components/library/GameCardGrid";
-import { SheetToolbar } from "./components/shell/SheetToolbar";
+import { AppTopBar } from "./components/shell/AppTopBar";
 import { SidebarRail } from "./components/shell/SidebarRail";
 import { WindowChrome } from "./components/shell/WindowChrome";
 import { useAppState, type ConfirmKind } from "./hooks/useAppState";
@@ -36,55 +37,76 @@ export function App() {
       os={app.os}
       layoutMode={layoutMode}
       sidebarCollapsed={app.sidebarCollapsed}
+      backdrop={app.settings ? <AmbientBackdrop settings={app.settings} /> : null}
     >
-      {layoutMode === "MasterDetail" ? (
-        <SidebarRail
-          games={app.filteredGames}
-          totalCount={app.games.length}
-          selectedGameId={app.selectedGameId}
-          searchQuery={app.searchQuery}
-          covers={app.covers}
-          collapsed={app.sidebarCollapsed}
-          isDiscovering={app.isDiscovering}
-          onToggleCollapse={app.handleToggleSidebar}
-          onSearchChange={app.setSearchQuery}
-          onSelectGame={(id) => app.setSelectedGameId(id)}
-          onAddGame={() => app.setGameEditor({ mode: "add", game: null })}
-          onRefresh={() => void app.handleRefreshLibrary()}
-          onOpenSettings={() => app.setSettingsOpen(true)}
-        />
-      ) : null}
+      <AppTopBar
+        os={app.os}
+        layoutMode={layoutMode}
+        showBackToGrid={layoutMode === "CardGrid" && Boolean(app.gridDrillInId)}
+        totalGames={app.games.length}
+        isDiscovering={app.isDiscovering}
+        onBackToGrid={() => app.setGridDrillInId(null)}
+        onChangeLayout={app.handleChangeLayout}
+        onAddGame={() => app.setGameEditor({ mode: "add", game: null })}
+        onRefresh={() => void app.handleRefreshLibrary()}
+        onOpenSettings={() => app.setSettingsOpen(true)}
+      />
 
-      <main className="sheet solid">
-        <SheetToolbar
-          os={app.os}
-          layoutMode={layoutMode}
-          showBackToGrid={layoutMode === "CardGrid" && Boolean(app.gridDrillInId)}
-          searchQuery={app.searchQuery}
-          totalGames={app.games.length}
-          selectedGameName={app.selectedGame?.name ?? null}
-          isDiscovering={app.isDiscovering}
-          onBackToGrid={() => app.setGridDrillInId(null)}
-          onSearchChange={app.setSearchQuery}
-          onChangeLayout={app.handleChangeLayout}
-          onAddGame={() => app.setGameEditor({ mode: "add", game: null })}
-          onRefresh={() => void app.handleRefreshLibrary()}
-          onOpenSettings={() => app.setSettingsOpen(true)}
-        />
+      <div className="sbm-body">
+        {layoutMode === "MasterDetail" ? (
+          <SidebarRail
+            games={app.filteredGames}
+            totalCount={app.games.length}
+            selectedGameId={app.selectedGameId}
+            searchQuery={app.searchQuery}
+            covers={app.covers}
+            collapsed={app.sidebarCollapsed}
+            onToggleCollapse={app.handleToggleSidebar}
+            onSearchChange={app.setSearchQuery}
+            onSelectGame={(id) => app.setSelectedGameId(id)}
+          />
+        ) : null}
 
-        <div className="sheet__body">
+        <main className="workspace">
           {showGrid ? (
-            <GameCardGrid
-              games={app.filteredGames}
-              totalCount={app.games.length}
-              searchQuery={app.searchQuery}
-              covers={app.covers}
-              busyGameId={app.busyGameId}
-              onSelectGame={(id) => app.setGridDrillInId(id)}
-              onQuickBackup={(game) => void app.runBackupFlow(game, null)}
-              onAddGame={() => app.setGameEditor({ mode: "add", game: null })}
-              onClearSearch={() => app.setSearchQuery("")}
-            />
+            <div className="grid-scroll">
+              <div className="grid-search-bar">
+                <div className="search-wrap" style={{ width: "min(360px, 100%)" }}>
+                  <span className="search-wrap__icon" aria-hidden="true">
+                    <Search size={13} />
+                  </span>
+                  <input
+                    type="search"
+                    className="input"
+                    aria-label="Filter games"
+                    placeholder={`Search ${app.games.length} games…`}
+                    value={app.searchQuery}
+                    onChange={(e) => app.setSearchQuery(e.target.value)}
+                  />
+                  {app.searchQuery ? (
+                    <button
+                      type="button"
+                      className="search-wrap__clear"
+                      aria-label="Clear search"
+                      onClick={() => app.setSearchQuery("")}
+                    >
+                      <X size={12} />
+                    </button>
+                  ) : null}
+                </div>
+              </div>
+              <GameCardGrid
+                games={app.filteredGames}
+                totalCount={app.games.length}
+                searchQuery={app.searchQuery}
+                covers={app.covers}
+                busyGameId={app.busyGameId}
+                onSelectGame={(id) => app.setGridDrillInId(id)}
+                onQuickBackup={(game) => void app.runBackupFlow(game, null)}
+                onAddGame={() => app.setGameEditor({ mode: "add", game: null })}
+                onClearSearch={() => app.setSearchQuery("")}
+              />
+            </div>
           ) : app.selectedGame ? (
             <GameDetailView
               game={app.selectedGame}
@@ -105,6 +127,9 @@ export function App() {
               onBackup={() =>
                 void app.runBackupFlow(app.selectedGame!, app.backupNote || null)
               }
+              onRevealInFolder={(snapshot) =>
+                app.handleRevealInFolder(snapshot.zipPath)
+              }
               onRestore={(snapshot) =>
                 app.setConfirmState({
                   kind: "restore",
@@ -124,7 +149,7 @@ export function App() {
             <EmptyState
               icon={<FolderPlus size={20} />}
               title="Select or add a game"
-              description="Choose a game from the sidebar to manage its profiles and snapshots, or add a custom game."
+              description="Choose a game from the library rail to manage its profiles and snapshots, or add a custom game."
               action={
                 <button
                   type="button"
@@ -136,8 +161,8 @@ export function App() {
               }
             />
           )}
-        </div>
-      </main>
+        </main>
+      </div>
 
       <ConfirmDialog
         state={app.confirmState}
