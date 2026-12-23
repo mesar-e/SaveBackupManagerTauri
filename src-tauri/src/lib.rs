@@ -1,24 +1,24 @@
 pub mod commands;
 pub mod config;
+pub mod engine;
 pub mod error;
 pub mod models;
 
-use std::collections::HashMap;
-use std::sync::atomic::AtomicBool;
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 
 use config::store::ConfigStore;
+use engine::cancel::OperationRegistry;
 
 pub struct AppState {
     pub config: ConfigStore,
-    pub cancel_flags: Mutex<HashMap<String, Arc<AtomicBool>>>,
+    pub operations: Arc<OperationRegistry>,
 }
 
 impl AppState {
     pub fn new(config: ConfigStore) -> Self {
         Self {
             config,
-            cancel_flags: Mutex::new(HashMap::new()),
+            operations: Arc::new(OperationRegistry::new()),
         }
     }
 }

@@ -36,18 +36,18 @@ M0 (Scaffold & Contracts) [Sequential — Foundation]
   - [x] Mocked browser preview IPC layer (`src/lib/ipc.ts`, `src/lib/mockIpc.ts`)
   - [x] Passing `cargo check`, `cargo clippy -- -D warnings`, `cargo test`, `tsc --noEmit`, `npm test`, `npm run build`
 
-### [ ] M1 — Rust Core Engine (Sanitizer, SHA-256, Locks, Backup & Restore)
+### [x] M1 — Rust Core Engine (Sanitizer, SHA-256, Locks, Backup & Restore)
 - **Branch:** `milestone/m1-core-engine`
 - **Execution Mode:** Parallelizable with M2 & M3 (after M0); internal modules parallelizable
 - **Spec:** [docs/milestones/M1-core-engine.md](docs/milestones/M1-core-engine.md)
 - **Deliverables:**
-  - [ ] `PathSanitizer` (cross-platform + Windows reserved device name protection)
-  - [ ] `Sha256ContentHasher` (deterministic streaming `(slotIndex, normalizedRelativePath)` hash)
-  - [ ] `ProcessLockChecker` (cross-platform `sysinfo` + Windows/Unix file-lock probes)
-  - [ ] Atomic ZIP backup (`__sbm_meta.json`, DOS timestamp clamping, compression levels, `precheck_backup`, `Channel` progress + `AtomicBool` cancel)
-  - [ ] Live clean-replace restore (Zip-Slip guard + auto `pre-restore` snapshot) & 1:1 Sandbox Test Restore (`_SandboxRestore/<Game>/`)
-  - [ ] Snapshot listing, note editing, and deletion commands
-  - [ ] Full Rust unit & integration test suite (`tempfile::TempDir`)
+  - [x] `PathSanitizer` (cross-platform + Windows reserved device name protection)
+  - [x] `Sha256ContentHasher` (deterministic streaming `(slotIndex, normalizedRelativePath)` hash)
+  - [x] `ProcessLockChecker` (cross-platform `sysinfo` + Windows/Unix file-lock probes)
+  - [x] Atomic ZIP backup (`__sbm_meta.json`, DOS timestamp clamping, compression levels, `precheck_backup`, `Channel` progress + `AtomicBool` cancel)
+  - [x] Live clean-replace restore (Zip-Slip guard + auto `pre-restore` snapshot) & 1:1 Sandbox Test Restore (`_SandboxRestore/<Game>/`)
+  - [x] Snapshot listing, note editing, and deletion commands
+  - [x] Full Rust unit & integration test suite (`tempfile::TempDir`)
 
 ### [ ] M2 — Ludusavi Manifest, Cross-Platform Path Resolver, Discovery & Cover Art
 - **Branch:** `milestone/m2-discovery-covers`
